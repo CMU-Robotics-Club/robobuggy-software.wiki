@@ -7,10 +7,7 @@
 * `rb_ws`
 > * ROS workspace that all the code is contained within
 > * Contains the ROS Package `buggy` which contains the majority of code that RoboBuggy Software will write, and is contained within this ROS package
-> * `bags` - contains ROS bags of previous rolls to record data for archival purposes. Only important bags should be saved to the repository
-> * `buggy` - contains the Python scripts that the package will run, including the auton, serial, telem, and simulation software stacks
-> * `build`, `install` - ROS folders created by `colcon build` that compile the code to run within ROS
-> * `launch` - contains the launch files that run the various system configurations that RoboBuggy needs
+> * Take a look here for more information 
 
 # Docker
 ## Why
