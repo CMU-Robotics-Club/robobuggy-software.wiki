@@ -7,7 +7,7 @@
 * `rb_ws`
 > * ROS workspace that all the code is contained within
 > * Contains the ROS Package `buggy` which contains the majority of code that RoboBuggy Software will write, and is contained within this ROS package
-> * Take a look here for more information 
+> * Take a look here for more information [Package Wiki Page](https://github.com/CMU-Robotics-Club/robobuggy-software/wiki/Custom-Package:-Buggy)
 
 # Docker
 ## Why
