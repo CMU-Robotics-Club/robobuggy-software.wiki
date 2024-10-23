@@ -75,10 +75,10 @@ flowchart TB
         controller
     end
 
-    self/encoder_speed --> |"10 Hz"| UKF
-    self/stepper_steering --> |"10 Hz"| UKF
-    self/gps --> |"10 Hz"| UKF
-    UKF --> |"100 Hz"| self/raw_state
+    self/encoder_speed --> |"10 Hz"| UKF_SC_ONLY
+    self/stepper_steering --> |"10 Hz"| UKF_SC_ONLY
+    self/gps --> |"10 Hz"| UKF_SC_ONLY
+    UKF_SC_ONLY --> |"100 Hz"| self/raw_state
     INS --> |"100 Hz"| self/raw_state
     INS --> |"100 Hz"| self/ins_topics
     INS --> |"10 Hz"| self/gnss1
