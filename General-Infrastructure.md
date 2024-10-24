@@ -23,3 +23,13 @@ The bash script `setup_dev.sh` clears out all old Docker containers, uses the ap
 
 # ROS
 ROS stands for Robotic Operating System and is how the software stack is run. The idea is to be able to concurrently run multiple different ROS nodes, which are effectively python processes, that can interact with each other and send data using ros topics. The reason for using ROS is because it allows the largest system compatibility with our external devices, including the INS, Zed Camera, and potentially a Velodyne 16 LiDAR.
+
+## ROS Node
+For an example ros node, take a look at `debug/watchdog_node`.
+
+**To create a ROS Node from scratch: **
+1. Follow this [tutorial](https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
+2. Inside setup.py, under entry_points create a new line in console scripts that names the executable (what you are running, and which function to run on execution)
+
+## ROS Launch File
+A ROS Launch file is the way to launch multiple nodes, and control what is happening in the system. The directory for current launch files is `rb_ws/src/buggy/launch`. To create a new launch file, name it and add the important nodes. You will probably need foxglove to actually visualize whatever code you are running. 
