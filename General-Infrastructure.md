@@ -27,7 +27,7 @@ ROS stands for Robotic Operating System and is how the software stack is run. Th
 ## ROS Node
 For an example ros node, take a look at `debug/watchdog_node`.
 
-**To create a ROS Node from scratch: **
+**To create a ROS Node from scratch:**
 1. Follow this [tutorial](https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
 2. Inside setup.py, under entry_points create a new line in console scripts that names the executable (what you are running, and which function to run on execution)
 
