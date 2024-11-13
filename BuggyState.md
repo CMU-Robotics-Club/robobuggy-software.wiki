@@ -22,7 +22,7 @@ other/raw_state should only exist on SC, and is the representation of NAND's loc
 >>>* x (float64) - UTM Easting
 >>>* y (float64) - UTM Northing
 >>* [orientation](https://docs.ros.org/en/jade/api/geometry_msgs/html/msg/Quaternion.html)
->>>* x (float64) - Heading (Radians) (0 is East - Fact Check before assuming!)
+>>>* z (float64) - Heading (Radians) (0 is East - Fact Check before assuming!)
 * [twist](https://docs.ros.org/en/jade/api/geometry_msgs/html/msg/TwistWithCovariance.html
 )
 > * [twist](https://docs.ros.org/en/jade/api/geometry_msgs/html/msg/Twist.html)
@@ -30,4 +30,4 @@ other/raw_state should only exist on SC, and is the representation of NAND's loc
 >>> * x (float64) - m/s of buggy speed in x direction
 >>> * y (float64) - m/s of buggy speed in y direction
 >> * [angular](https://docs.ros.org/en/jade/api/geometry_msgs/html/msg/Vector3.html)
->>> * x (float64) - rad/s of heading change of rate
+>>> * z (float64) - rad/s of heading change of rate
