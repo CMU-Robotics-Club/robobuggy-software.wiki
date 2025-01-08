@@ -29,7 +29,7 @@ For an example ros node, take a look at `debug/watchdog_node`.
 
 **To create a ROS Node from scratch:**
 1. Follow this [tutorial](https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
-2. Inside setup.py, under entry_points create a new line in console scripts that names the executable (what you are running, and which function to run on execution)
+2. Inside `CMakeLists.txt`, under Install Python executables, create a new line that points to the name of the node file, making sure to start from the root directory, `/rb_ws/src/buggy/
 
 ## ROS Launch File
 A ROS Launch file is the way to launch multiple nodes, and control what is happening in the system. The directory for current launch files is `rb_ws/src/buggy/launch`. To create a new launch file, name it and add the important nodes. You will probably need foxglove to actually visualize whatever code you are running. 
