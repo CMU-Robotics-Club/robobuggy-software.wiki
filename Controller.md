@@ -1,12 +1,13 @@
 Our current controller is based off of the [Stanley Controller](https://ai.stanford.edu/~gabeh/papers/hoffmann_stanley_control07.pdf). An in-depth explanation of the stanley algorithm can also be found later in this file. 
 
-# Inputs
+# Inputs & Outputs
+## Inputs
 At a high level, the controller takes in two different inputs:
 
 - The state of the buggy at hand, which should include the position in easting, northing, the speed of the buggy, the heading of the buggy, and how the heading rate. These will henceforth be references as $(p_x, p_y, v, \psi, \dot{\psi})$. This should be inputted at **100Hz**
 - The trajectory that should be followed. This comes from the `path planner`, and is a new path generated at **10Hz**
 
-## Parameters
+### Parameters
 - `dist` - A parameter which is the initial guess to where we are on the path, is not that important as after the first iteration of the loop, we find a more accurate index
 - `controllerName` - tells the ROS node what the name of the node is, i.e. *SC_controller, SC_NAND_controller, NAND_controller*
 - `traj_name` - the name of the initial path we will be following
@@ -15,7 +16,7 @@ At a high level, the controller takes in two different inputs:
 - `controller` - which controller we are using, as of right now the only option is Stanley.
 - `useHeadingRate` - a boolean flag that if set to false, means that we don't need the input $\dot{\psi}$, and will be further explained in the stanley controller section. 
 
-# Outputs
+## Outputs
 There is one non-debug output topic from the system, which is the steering command, capped between $-20^\circ, 20^\circ$. It will be later called $\delta$ within documents
 
 # Initialization Check
