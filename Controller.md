@@ -36,11 +36,11 @@ Here is the definition of both errors:
 
 **Cross Track Error** 
 ```math
-p = \begin{pmatrix} p_x \\ p_y \end{pmatrix}, \hat{p} = \begin{pmatrix} \hat{p}_x \\ \hat{p}_y \end{pmatrix}, \hat{p'} = \begin{pmatrix} \hat{p'}_x \\ \hat{p'}_y \end{pmatrix}
+p = \begin{pmatrix} p_x \\ p_y \end{pmatrix}, \hat{p} = \begin{pmatrix} \hat{p}_x \\ \hat{p}_y \end{pmatrix}, \hat{p_t} = \begin{pmatrix} \hat{p_t}_x \\ \hat{p_t}_y \end{pmatrix}
 ```
-Where $p$ was defined originally, $\hat{p}$ is the closest point on the actual path, and $\hat{p'}$ is a point $0.0001m$ after $\hat{p}$ on the path. 
+Where $p$ was defined originally, $\hat{p}$ is the closest point on the actual path, and $\hat{p_t}$ is a point $0.0001m$ after $\hat{p}$ on the path. 
 
-This means that the cross track error is defined as $e = \dfrac{(p - \hat{p}) \times (\hat{p'} - \hat{p})}{\mid \hat{p'} - \hat{p} \mid}$. 
+This means that the cross track error is defined as $e = \dfrac{(p - \hat{p}) \times (\hat{p_t} - \hat{p})}{\mid \hat{p_t} - \hat{p} \mid}$. 
 
 **Heading Error**
 
