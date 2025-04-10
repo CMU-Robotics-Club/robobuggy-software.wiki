@@ -35,16 +35,17 @@ To model the buggy, we are using the kinematic bicycle model assuming knife-edge
 
 
 Using this, we can define the derivative of the cross track error (defined later in this writeup):
-$$\dot{e} = ||v|| \cdot \sin(\theta - \delta)$$
+$$\dot{e} = ||v|| \cdot \sin(\theta - \delta) \tag{eq. 1}$$
 
 We can also define the yaw rate to be:
-$$\dot{\theta} = \dfrac{v\tan(\delta)}{L}$$
+$$\dot{\theta} = \dfrac{||v||\tan(\delta)}{L} \tag{eq. 2}$$
 
-> [! IMPORTANT]
-> This is different then what the original paper, writes, which has the equation $\dfrac{v\sin(\delta)}{L}$, although it's unsure where they got that from. 
+> This is different then what the stanley paper, writes, which has the equation $\dfrac{||v||\sin(\delta)}{L}$, although it's unclear to Mehul where they got that from. 
 
-> [! NOTE]
 > This may be a less noisy to calculate yaw rate in our code, rather than reading the value from the EKF
+
+### Dynamics
+As of this moment, our controller does not model the nonlinear dynamic motion of the buggy. This includes things like tire slip (why we don't roll on wet roads), side forces that may happen from the curvature of the road, etc. The original paper does if someone wants to check that out. 
 
 ## Primary Errors
 There are two different errors, cross track error $e$ and the heading error $\psi$. Here is an image describing these errors: ![](images/stanley_error.png)
@@ -66,7 +67,22 @@ $$\psi = \theta - \theta'$$
 where $\theta'$ is calculated as follows:
 1. Find the closest point on the path to where the buggy currently is.
 2. Step forward $x$ meters on the path, where $x$ is a pre-defined constant called the lookahead time
-3. Calculate the heading of the path at that moment, which is the first derivative of the path equivalent to $\texttt{arctan2}(\hat{\dot{p}}_x, \hat{\dot{p}}_y)$
+3. Calculate the heading of the path at that moment, which is the first derivative of the path equivalent to $\texttt{arctan2}(\hat{v}_x, \hat{v}_y)$
+
+## The Controller
+### Theorem 1
+Based on the kinematic equations of motion provided by equations 1 and 2, with the steering control law:
+```math
+\delta(t) = \begin{cases}
+\psi + \tan^{-1}\dfrac{ke}{v} & \hspace{0.5in} \text{if}\hspace{0.1in}  |\psi + \tan^{-1}\dfrac{ke}{v}| < \delta_{max} \\
+\delta_{max} & \hspace{0.5in} \text{if}\hspace{0.1in}  \psi + \tan^{-1}\dfrac{ke}{v} \geq \delta_{max} \\
+-\delta_{max} & \hspace{0.5in} \text{if}\hspace{0.1in}  \psi + \tan^{-1}\dfrac{ke}{v} \leq -\delta_{max} 
+\end{cases}
+```
+
+> $k$ is stanley's cross track gain, which is a constant set at the top of the controller
+
+resuls in a closed loop system with a globablly asympotitically stable equilibrium at $e = 0$ for $v > 0, 0 < \delta_{max} < \frac{\pi}{2}$. 
 
 
 
