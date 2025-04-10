@@ -28,7 +28,7 @@ Before we allow the controller to publish steering outputs, we wait for the init
 ## Stanley Controller
 This is a deep dive into the stanley controller, a controller published from Stanford in 2005, in this [paper](https://ai.stanford.edu/~gabeh/papers/hoffmann_stanley_control07.pdf). The main idea is to focus on converging two different errors, heading and cross track at the same time. 
 
-### Error
+### Primary Errors
 There are two different errors, cross track error $e$ and the heading error $e_\psi$. Here is an image describing these errors: ![](images/stanley_error.png)
 In this image, pink is the current buggy, green is the target position that the buggy is following. Yellow is the cross track error $e$, and the heading error is in orange. When the errors are both $0$, that means that the buggy is on the path, and pointed the right direction. If the cross track error is non-zero, that means we are off the path, which is obviously incorrect. If the heading error is non-zero, that means that we are not pointed in the correct direction, which will it mean the buggy won't be able to follow the path.
 
