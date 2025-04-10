@@ -30,11 +30,23 @@ This is a deep dive into the stanley controller, a controller published from Sta
 
 ### Error
 There are two different errors, cross track error $e$ and the heading error $e_\psi$. Here is an image describing these errors: ![](images/stanley_error.png)
-In this image, pink is the current buggy, green is the target position that the buggy is following. Yellow is the cross track error $e$, and the heading error is in orange. The goal is that with both converged, we would be able to follow the track, but the convergence of one of these errors is not enough. 
+In this image, pink is the current buggy, green is the target position that the buggy is following. Yellow is the cross track error $e$, and the heading error is in orange. When the errors are both $0$, that means that the buggy is on the path, and pointed the right direction. If the cross track error is non-zero, that means we are off the path, which is obviously incorrect. If the heading error is non-zero, that means that we are not pointed in the correct direction, which will it mean the buggy won't be able to follow the path.
 
-Here is the definition of both errors.
-**Cross Track** 
-$$p = \begin{vector}p_x & p_y \end{vector}$$
+Here is the definition of both errors:
+
+**Cross Track Error** 
+$$ p = \begin{pmatrix} p_x \\ p_y \end{pmatrix}, \hat{p} = \begin{pmatrix} \hat{p}_x \\ \hat{p}_y \end{pmatrix}, \hat{p}' = \begin{pmatrix} \hat{p}'_x \\ \hat{p}'_y \end{pmatrix}$$
+Where $p$ was defined originally, $\hat{p}$ is the closest point on the actual path, and $\hat{p}'$ is a point $0.0001m$ after $\hat{p}$ on the path. 
+
+This means that the cross track error is defined as $e = \dfrac{(p - \hat{p}) \times (\hat{p}' - \hat{p})}{\mid \hat{p}' - \hat{p} \mid}$. 
+
+**Heading Error**
+$$e_\psi = \psi - \psi'$$
+where $\psi'$ is calculated as follows:
+1. Find the closest point on the path to where the buggy currently is.
+2. Step forward $x$ meters on the path, where $x$ is a pre-defined constant called the lookahead time
+3. Calculate the heading of the path at that moment, which is the first derivative of the path equivalent to $\texttt{arctan2}(\hat{\dot{p}}_x, \hat{\dot{p}}'_y)$
+
 
 
 
