@@ -35,12 +35,15 @@ In this image, pink is the current buggy, green is the target position that the 
 Here is the definition of both errors:
 
 **Cross Track Error** 
-$$ p = \begin{pmatrix} p_x \\ p_y \end{pmatrix}, \hat{p} = \begin{pmatrix} \hat{p}_x \\ \hat{p}_y \end{pmatrix}, \hat{p}' = \begin{pmatrix} \hat{p}'_x \\ \hat{p}'_y \end{pmatrix}$$
+```math
+p = \begin{pmatrix} p_x \\ p_y \end{pmatrix}, \hat{p} = \begin{pmatrix} \hat{p}_x \\ \hat{p}_y \end{pmatrix}, \hat{p}' = \begin{pmatrix} \hat{p}'_x \\ \hat{p}'_y \end{pmatrix}
+```
 Where $p$ was defined originally, $\hat{p}$ is the closest point on the actual path, and $\hat{p}'$ is a point $0.0001m$ after $\hat{p}$ on the path. 
 
 This means that the cross track error is defined as $e = \dfrac{(p - \hat{p}) \times (\hat{p}' - \hat{p})}{\mid \hat{p}' - \hat{p} \mid}$. 
 
 **Heading Error**
+
 $$e_\psi = \psi - \psi'$$
 where $\psi'$ is calculated as follows:
 1. Find the closest point on the path to where the buggy currently is.
