@@ -48,7 +48,7 @@ $$e_\psi = \psi - \psi'$$
 where $\psi'$ is calculated as follows:
 1. Find the closest point on the path to where the buggy currently is.
 2. Step forward $x$ meters on the path, where $x$ is a pre-defined constant called the lookahead time
-3. Calculate the heading of the path at that moment, which is the first derivative of the path equivalent to $\texttt{arctan2}(\hat{\dot{p}}_x, \hat{\dot{p}}'_y)$
+3. Calculate the heading of the path at that moment, which is the first derivative of the path equivalent to $\texttt{arctan2}(\hat{\dot{p}}_x, \hat{\dot{p}}_y)$
 
 
 
