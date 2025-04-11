@@ -36,12 +36,12 @@ To model the buggy, we are using the kinematic bicycle model assuming knife-edge
 
 Using this, we can define the derivative of the cross track error (defined later in this writeup):
 ```math
-\dot{e} = ||v|| \cdot \sin(\theta - \delta) \tag{eq. 1}
+\dot{e} = ||v|| \cdot \sin(\theta - \delta) \hspace{2in} \text{eq. 1}
 ```
 
 We can also define the yaw rate to be:
 ```math
-\dot{\theta} = \dfrac{||v||\tan(\delta)}{L} \tag{eq. 2}
+\dot{\theta} = \dfrac{||v||\tan(\delta)}{L} \hspace{2in} \text{eq. 2}
 ```
 
 > This is different then what the stanley paper, writes, which has the equation $\dfrac{||v||\sin(\delta)}{L}$, although it's unclear to Mehul where they got that from. 
