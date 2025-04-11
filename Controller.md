@@ -35,10 +35,14 @@ To model the buggy, we are using the kinematic bicycle model assuming knife-edge
 
 
 Using this, we can define the derivative of the cross track error (defined later in this writeup):
-$$\dot{e} = ||v|| \cdot \sin(\theta - \delta) \tag{eq. 1}$$
+```math
+\dot{e} = ||v|| \cdot \sin(\theta - \delta) \tag{eq. 1}
+```
 
 We can also define the yaw rate to be:
-$$\dot{\theta} = \dfrac{||v||\tan(\delta)}{L} \tag{eq. 2}$$
+```math
+\dot{\theta} = \dfrac{||v||\tan(\delta)}{L} \tag{eq. 2}
+```
 
 > This is different then what the stanley paper, writes, which has the equation $\dfrac{||v||\sin(\delta)}{L}$, although it's unclear to Mehul where they got that from. 
 
@@ -62,8 +66,9 @@ Where $p$ was defined originally, $\hat{p}$ is the closest point on the actual p
 This means that the cross track error is defined as $e = \dfrac{(p - \hat{p}) \times (\hat{p_t} - \hat{p})}{\mid \hat{p_t} - \hat{p} \mid}$. 
 
 **Heading Error**
-
-$$\psi = \theta - \theta'$$
+```math
+\psi = \theta - \theta'
+```
 where $\theta'$ is calculated as follows:
 1. Find the closest point on the path to where the buggy currently is.
 2. Step forward $x$ meters on the path, where $x$ is a pre-defined constant called the lookahead time
