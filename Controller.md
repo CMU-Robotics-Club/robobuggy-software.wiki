@@ -44,7 +44,7 @@ We can also define the yaw rate to be:
 \dot{\theta} = \dfrac{||v||\tan(\delta)}{L} \hspace{2in} \text{eq. 2}
 ```
 
-> This is different then what the stanley paper, writes, which has the equation $\dfrac{||v||\sin(\delta)}{L}$, although it's unclear to Mehul where they got that from. 
+> This is different then what the stanley paper, writes, which has the equation $\dfrac{||v||\sin(\delta)}{L}$, although it's unclear to Mehul where the paper got that equation from, or which one is right. 
 
 > This may be a less noisy to calculate yaw rate in our code, rather than reading the value from the EKF
 
