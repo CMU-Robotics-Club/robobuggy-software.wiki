@@ -84,6 +84,27 @@ Based on the kinematic equations of motion provided by equations 1 and 2, with t
 
 resuls in a closed loop system with a globablly asympotitically stable equilibrium at $e = 0$ for $v > 0, 0 < \delta_{max} < \frac{\pi}{2}$. 
 
+This is proven to be true within the paper, and the rate of convergence is bounded exponentially with respect to $k$, or linearily with respect to $v$. 
+
+
+### Active Damping
+At lower speeds, the tires act as dampers, minimizing the effect of sideways velocities in turns. However, as speed increases, the damping effect will begin to vanish, creating a need for active damping. 
+
+We do this through negative feedback on yaw rate, as that was experimentally found to work best according to the paper, using the equation
+```math
+k_{d, yaw}(r_{meas} - r_{traj})
+```
+where $k_{d, yaw}$ is a constant, and $r$ symbolizes yaw rate. 
+
+### Low Speed Driving
+At low speeds, $v$ will be near 0, making the equation $\dfrac{ke}{v}$ incredibly large, leading to problems where it will act on noise on the cross track error. Thus a tuned gain called $k_soft = 1$ is added to the term, to allow the controller to work better at lower sppeds. Thus, it is now: $\dfrac{ke}{k_{soft} + v}$
+
+### Final Steering Equation
+Thus, this gives us the final steering equation of:
+```math
+\delta = \psi + \tan^{-1}\frac{k e}{k_{soft} + v} + k_{d, yaw}(r_{meas} - r_{traj})
+```
+> The active damping is not applied to SC's controller of NAND, due to us not measuring yaw rate within SC's estimation of NAND
 
 
 
