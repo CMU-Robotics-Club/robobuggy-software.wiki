@@ -8,7 +8,32 @@ This should contain **all** the necessary documentation about RoboBuggy Software
 - Generously use links to and from the Wiki pages. (Relevant) references make everything easier to understand.
 
 # Best Practices
-Each pull request to main must include a linked point to the Github Wiki where information was added about what the changes were created, relevant bugs, and how each of these will be tackled. The goal is to have this wiki keep up to date with the code, and no changes should be PR'd without any relevant information here. 
+Each pull request to main must include a linked point to the Github Wiki where information was added about what the changes were created, relevant bugs, and how each of these will be tackled. The goal is to have this wiki keep up to date with the code, and no changes should be PR'd without any relevant information here.
+
+
+# Software Team Productivity Workflow
+
+- **Weekly Meeting (pre-rolls, typically Wednesday)**
+    - Plan tentative goals for the upcoming week.
+    - Assign mock roll tasks and decide which features should be prioritized for testing.
+    - Finalize the codebase that will run on the buggy during the weekend’s rolls.
+        
+- **Rolls**
+    - Test features live on the buggy.
+    - Record results, note any failures, and make live fixes if necessary (pushed to `rolls` branch by EOD on Sat and Sun).
+    - Collect data, logs, and observations for debugging and future development.
+        
+- **Standup (post-rolls, typically Monday)**
+    - Debrief the results of the weekend’s rolls (what worked, what didn’t, what broke).
+    - Perform the 2PR merge from `rolls` into `main` for successfully tested changes.
+    - Ensure documentation is updated to reflect what was learned.
+    - Re-scope or pivot feature plans for the next round of mock rolls based on outcomes.
+
+- **Mock Rolls (typically Tuesday)**
+    - Used for quick validation and experimentation.
+    - Any code is allowed to run, without the same review requirements as full rolls.
+    - Provides early feedback on features before committing them to weekend testing.
+
 
 # Robobuggy Guide to Git Gud
 
@@ -47,29 +72,3 @@ Our workflow follows a **2PR process**, which stands for both _two people review
     - Keep `rolls` branch.
         
 5. Merge changes from `main` into other active feature branches.
-
-
-## Productivity Workflow
-
-
-- **Weekly Meeting (pre-rolls, typically Wednesday)**
-    - Plan tentative goals for the upcoming week.
-    - Assign mock roll tasks and decide which features should be prioritized for testing.
-    - Finalize the codebase that will run on the buggy during the weekend’s rolls.
-        
-- **Rolls**
-    - Test features live on the buggy.
-    - Record results, note any failures, and make live fixes if necessary (pushed to `rolls` branch by EOD on Sat and Sun).
-    - Collect data, logs, and observations for debugging and future development.
-        
-- **Standup (post-rolls, typically Monday)**
-    - Debrief the results of the weekend’s rolls (what worked, what didn’t, what broke).
-    - Perform the 2PR merge from `rolls` into `main` for successfully tested changes.
-    - Ensure documentation is updated to reflect what was learned.
-    - Re-scope or pivot feature plans for the next round of mock rolls based on outcomes.
-
-- **Mock Rolls (typically Tuesday)**
-    - Used for quick validation and experimentation.
-    - Any code is allowed to run, without the same review requirements as full rolls.
-    - Provides early feedback on features before committing them to weekend testing.
-
