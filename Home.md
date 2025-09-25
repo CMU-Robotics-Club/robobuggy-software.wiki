@@ -12,7 +12,7 @@ Each pull request to main must include a linked point to the Github Wiki where i
 
 ## 2PR 
 
-Our workflow follows a **2PR process**, which stands for both _two people reviewing_ and _two pull requests_. Every feature branch is merged into `rolls` first, and then after successful tests during rolls from `rolls` into `main`. The merge into `main` always requires at least one approval from a software lead or shoulder. The second PR (`rolls` → `main`) is typically done in person during standup to keep everyone aligned, and formally requires two approvals from a software lead and another lead or shoulder.
+Our workflow follows a **2PR process**, which stands for both _two people reviewing_ and _two pull requests_. Every feature branch is merged into `rolls` first, and then after successful tests during rolls from `rolls` into `main`. The merge into `rolls` always requires at least one approval from a software lead or shoulder and one approval from any software member. The second PR (`rolls` → `main`) is typically done in person during standup to keep everyone aligned, and formally requires two approvals from a software lead and another lead or shoulder, and two more approvals from any software members present.
 
 **Software Leads**: Saransh, Rishi  
 **Software Shoulders**: Mehul, Tia
@@ -22,18 +22,19 @@ Our workflow follows a **2PR process**, which stands for both _two people review
 ## Development Workflow
 
 1. Work on individual feature branches
-    - Should be based off the latest commit from `main`.
+    - Should be branched off the latest commit from `main`.
+    - If `main` is ahead of a feature branch, rebase on `main` before you PR changes. 
     - Mock rolls can be done with any code.
         
 2. PR into `rolls` (squash+merge)    
     - Emphasis on code style, functional review, etc.
-    - Requires at least one software lead/shoulder approval.
+    - Requires at least one software lead/shoulder approval and one approval from any software member.
     - Generally done offline throughout the week.
     - Long-lived feature branches must include latest changes from `main`.
     - Short-lived feature branches are archived.
         
 3. Rolls done with `rolls` branch
-    - Changes _may_ be done live, but must be committed on the buggy and pushed to GitHub by EOD.
+    - Changes _may_ be done live, but must be committed on the buggy and pushed to GitHub by EOD under 2PR.
         
 4. 2PR merge into `main` (squash+merge)
     - Typically done on Mondays during software standup.
