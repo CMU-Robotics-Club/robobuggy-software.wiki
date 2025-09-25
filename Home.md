@@ -6,7 +6,7 @@ This should contain **all** the necessary documentation about RoboBuggy Software
 As of now there is no clear format to this wiki as it is getting the started. The current goal is to add information, and try to link it to other wiki pages, but this will be better clarified and cleaned up as the wiki start to expand and becomes more comprehensive of the current system. 
 
 # Best Practices
-Each pull request to main must include a linked point to the Github Wiki where information was added about what the changes were created, relevant bugs, and how each of these will be tackled. The goal is to have this wiki keep up to date with the code, and no changes should be PR'ed without any relevant information here. 
+Each pull request to main must include a linked point to the Github Wiki where information was added about what the changes were created, relevant bugs, and how each of these will be tackled. The goal is to have this wiki keep up to date with the code, and no changes should be PR'd without any relevant information here. 
 
 # Robobuggy Guide to Git Gud
 
@@ -23,7 +23,7 @@ Our workflow follows a **2PR process**, which stands for both _two people review
 
 1. Work on individual feature branches
     - Should be branched off the latest commit from `main`.
-    - If `main` is ahead of a feature branch, rebase on `main` before you PR changes. 
+    - If `main` is ahead of a feature branch, rebase on `main` before PR'ing changes. 
     - Mock rolls can be done with any code.
         
 2. PR into `rolls` (squash+merge)    
