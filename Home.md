@@ -62,7 +62,7 @@ Our workflow follows a **2PR process**, which stands for both _two people review
         
 3. Rolls done with `rolls` branch
     - Changes _may_ be done live, but must be committed on the buggy and pushed to GitHub by EOD under 2PR.
-        - This is one of the two scenarios where commits can be directly pushed to `rolls`.)
+        - This is one of the two scenarios where commits can be directly pushed to `rolls`.
         
 4. 2PR merge into `main` (squash+merge)
     - Typically done on Mondays during software standup.
@@ -71,7 +71,7 @@ Our workflow follows a **2PR process**, which stands for both _two people review
         - These descriptions should be long-lasting.    
     - Verify that all changes were tested (and worked) during rolls.
     - Small fixes identified during this PR _may_ be committed to `rolls` before merging into `main`.
-        - This is the other of the two scenarios where commits can be directly pushed to `rolls`.)
+        - This is the other of the two scenarios where commits can be directly pushed to `rolls`.
     - Keep `rolls` branch.
         
 5. Merge changes from `main` into other active feature branches (through rebase).
