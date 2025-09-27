@@ -64,7 +64,7 @@ Our workflow follows a **2PR process**, which stands for both _two people review
     - Changes _may_ be done live, but must be committed on the buggy and pushed to GitHub by EOD under 2PR.
         - This is one of the two scenarios where commits can be directly pushed to `rolls`.
         
-4. 2PR merge into `main` (squash+merge)
+4. 2PR merge into `main` (regular merge)
     - Typically done on Mondays during software standup.
     - Requires one approval from a software lead **and** a second approval from another software lead/shoulder, plus two more from any software members (if present).
     - Emphasis on documentation—explain what happened during rolls, impacts on the codebase, etc.
