@@ -16,6 +16,9 @@ self/raw_state will come in two different formats, depending on if you are on Sh
 other/raw_state should only exist on SC, and is the representation of NAND's location after being sent over radio (or vision) and contains only two pieces of information that contain the position of NAND. 
 
 # BuggyState Definition as a NAV/Odom ROS MSG
+* [header](https://docs.ros.org/en/jade/api/std_msgs/html/msg/Header.html)
+>* stamp ([time](https://docs.ros2.org/foxy/api/builtin_interfaces/msg/Time.html)) - the software timestamp at the time of state conversion. Used to track controller processing time.
+>* frame_id (string) - the firmware timestamp included in the NAND UKF packet sent over serial, or unspecified if position estimates are from the INS on Short Circuit.
 * [pose](https://docs.ros.org/en/jade/api/geometry_msgs/html/msg/PoseWithCovariance.html)
 >* [pose](https://docs.ros.org/en/jade/api/geometry_msgs/html/msg/Pose.html)
 >>* [position](https://docs.ros.org/en/jade/api/geometry_msgs/html/msg/Point.html)
