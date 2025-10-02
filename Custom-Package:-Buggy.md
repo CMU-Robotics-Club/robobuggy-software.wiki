@@ -11,6 +11,7 @@ A majority of the ROS package is created within the folder `rb_ws/src/buggy/`, w
 * `log` - contains the logs from colcon builds, a largely irrelevant folder that should not be pushed to the overall repo
 * `msg` - contains all custom messages that we use
 > * `TrajectoryMsg.msg` - A custom message containing two arrays, one for northing, the other for easting. This is supposed to be the UTM coordinates for the trajectory and is the way to pass the traj between the path planner and custom controller that we are running
+> * `StampedFloat64.msg` - A custom message containing an `std_msgs/Header` header and a float64. This is used on the steering topic; the header is a copy of the header on the original buggy state message used to produce the steering angle in the controller. The header contains timestamp information that can be used to monitor the latency of the control stack.
 * `paths` - contains all the paths that the buggy can currently follow.
 > * These are effectively waypoint json files that contain specific files
 > * Take a look at [Eracer](https://rdudhagra.github.io/eracer-portal/) to view and edit these paths. The paths must follow this format to be used for waypoints by the buggy, and the convention is detailed within the JSON file.
