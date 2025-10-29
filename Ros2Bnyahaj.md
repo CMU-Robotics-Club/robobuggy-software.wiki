@@ -1,1 +1,3 @@
-<img width="960" height="720" alt="ROS 2 Bynyahaj Flowchart" src="https://github.com/user-attachments/assets/8d6740e3-40a7-475b-bc4a-de48b818429d" />
+The following flowchart outlines the process of the bridge between software and firmware
+
+![ROS 2 Bynyahaj Flowchart](https://github.com/user-attachments/assets/b950002e-ddca-4dc7-8385-d389f8bc61c1)
