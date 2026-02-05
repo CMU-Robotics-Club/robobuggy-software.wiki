@@ -9,7 +9,7 @@ After defining the ROS Msg that represents our buggy states, (published on chann
 
 ## Converting self/raw_state
 self/raw_state will come in two different formats, depending on if you are on Short Circuit or NAND. 
-1. Short Circuit's raw_state comes from the [INS](https://wiki.ros.org/microstrain_inertial_driver), and needs to be translated. 
+1. Short Circuit's raw_state comes from the [INS](https://wiki.ros.org/microstrain_inertial_driver), and needs to be translated. The documents for the GQ7 [GQ&](https://s3.amazonaws.com/files.microstrain.com/GQ7+User+Manual/Home.htm) are located there. ****Note: **** It spits out the location by the back wheel.
 2. NAND's raw state comes from the Robobuggy-Firmware's UKF output, and the packet structure should be detailed within the Serial wiki. 
 
 ## Converting other/raw_state
